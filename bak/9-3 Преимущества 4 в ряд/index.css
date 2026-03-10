@@ -1,0 +1,224 @@
+/* === БАЗА === */
+:root {
+    font-family: Inter, sans-serif;
+    background-color: #0A192F;
+    color: #E6F1FF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { display: block !important; min-height: 100vh; }
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* === HERO С ЭФФЕКТОМ ПАРАЛЛАКСА === */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+
+    /* Параллакс-фон */
+    background-image: url('./assets/gallery/hero-bg.jpg'); /* Путь к вашему файлу */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* ГЛАВНОЕ: создаёт эффект параллакса */
+    background-repeat: no-repeat;
+}
+
+/* Полупрозрачный темно-синий слой поверх фото */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(10, 25, 47, 0.75); /* Темно-синий цвет темы с прозрачностью 75% */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2; /* Контент должен быть выше оверлея */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.golf-ball {
+    width: 120px; height: 120px; object-fit: contain; margin-bottom: 20px;
+    animation: ballPopIn 1s ease-out forwards, ballSpin 6s linear infinite 1s;
+    opacity: 0;
+}
+@keyframes ballPopIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes ballSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+h1 { 
+    font-size: 3.5rem; 
+    color: #ff8c00; 
+    margin-bottom: 20px; 
+    border: none !important; 
+    font-family: serif; /* Шрифт с засечками */
+}
+.subtitle { 
+    font-size: 1.2rem; 
+    color: #E6F1FF; 
+    text-transform: none; 
+    letter-spacing: 0.05rem; 
+    line-height: 1.5;
+    max-width: 900px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5); /* Тень для лучшей читаемости на фоне */
+}
+
+/* === ОБНОВЛЕННАЯ СЕКЦИЯ ПРЕИМУЩЕСТВА (4 В РЯД) === */
+/* === СЕКЦИЯ ПРЕИМУЩЕСТВА (УВЕЛИЧЕННЫЕ ИКОНКИ) === */
+.advantages {
+    margin: 100px auto; /* Увеличили внешние отступы для воздуха */
+}
+
+.advantages-grid { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 25px; 
+}
+
+.advantage-card { 
+    background: rgba(255, 255, 255, 0.03);
+    padding: 45px 25px; /* Больше внутреннего пространства */
+    border-radius: 25px; 
+    text-align: center; 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 380px; /* Фиксированная высота, чтобы все карточки были вровень */
+}
+
+.advantage-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 140, 0, 0.4);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ИКОНКИ УВЕЛИЧЕНЫ В 2 РАЗА */
+.advantage-icon { 
+    width: 120px; 
+    height: 120px; 
+    margin-bottom: 30px; 
+    object-fit: contain;
+    /* Усилили свечение для крупных объектов */
+    filter: drop-shadow(0 0 15px rgba(255, 140, 0, 0.4));
+}
+
+.advantage-card h3 { 
+    color: #ff8c00;
+    margin-bottom: 15px; 
+    font-size: 1.4rem; 
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.advantage-card p { 
+    color: #8892B0;
+    font-size: 1rem; 
+    line-height: 1.6;
+}
+
+/* Адаптивность для больших иконок */
+@media (max-width: 1100px) {
+    .advantages-grid { grid-template-columns: repeat(2, 1fr); }
+    .advantage-card { min-height: auto; }
+}
+
+@media (max-width: 600px) {
+    .advantages-grid { grid-template-columns: 1fr; }
+    .advantage-icon { width: 100px; height: 100px; } /* Чуть меньше на мобилках */
+}
+
+/* === СЛАЙДЕРЫ И ПРОГРЕСС-БАР === */
+.section-title { color: #ff8c00; text-align: center; font-size: 2.5rem; margin: 60px 0 30px; }
+.slideshow-container {
+    width: 100%; max-width: 800px; margin: 0 auto 40px;
+    background: rgba(255, 255, 255, 0.03); border-radius: 20px;
+    overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.slide-media { width: 100%; height: 350px; background: #000; }
+.slide-media img, .slide-media video { width: 100%; height: 100%; object-fit: contain; }
+.slide-content { padding: 25px; }
+
+.dots { display: flex; justify-content: center; gap: 15px; padding: 20px 0; position: relative; z-index: 100; }
+.dot {
+    width: 60px; height: 4px; background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 2px; cursor: pointer; position: relative; overflow: hidden;
+}
+.dot::before {
+    content: ''; position: absolute; top: 0; left: 0; height: 100%; width: 0;
+    background-color: #ff8c00;
+}
+.dot.active::before { animation: progressFill 5s linear forwards; }
+.dot.paused::before { animation-play-state: paused; }
+@keyframes progressFill { from { width: 0; } to { width: 100%; } }
+
+/* === ТРЕНЕРЫ === */
+.trainers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px; }
+.trainer-card { background: rgba(255, 255, 255, 0.03); padding: 30px; border-radius: 20px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.1); }
+.trainer-photo { width: 140px; height: 140px; border-radius: 50%; border: 3px solid #ff8c00; margin-bottom: 15px; object-fit: cover; }
+.trainer-name-link { cursor: pointer; color: #fff; display: block; margin-bottom: 10px; font-weight: bold; }
+.price-tag { color: #ff8c00; font-weight: bold; margin-bottom: 15px; }
+
+/* === КНОПКИ === */
+.trainer-btn { 
+    background: transparent; 
+    color: #ff8c00; 
+    border: 2px solid #ff8c00; 
+    padding: 10px 25px; 
+    border-radius: 25px; 
+    cursor: pointer; 
+    transition: all 0.3s ease; 
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.trainer-btn:hover { 
+    background: #ff8c00; 
+    color: #0A192F; 
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.3);
+}
+
+.cta-button { background: #ff8c00; color: #fff; padding: 15px 35px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+.cta-button:hover { background: #e67e00; transform: translateY(-2px); }
+
+/* === МОДАЛКИ === */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.modal-content {
+    background: #0d1e36;
+    padding: 40px;
+    border-radius: 25px;
+    border: 1px solid #ff8c00;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    color: white;
+    text-align: center;
+}
+.modal-content h2 { color: #ff8c00; margin-bottom: 20px; font-size: 2rem; }
+.close-btn { position: absolute; top: 10px; right: 15px; background: none; border: none; color: white; font-size: 24px; cursor: pointer; }
+.large-trainer-photo { width: 150px; height: 150px; border-radius: 50%; border: 3px solid #ff8c00; margin-bottom: 20px; object-fit: cover; }

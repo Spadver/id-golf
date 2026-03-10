@@ -1,0 +1,135 @@
+/* === БАЗА === */
+:root {
+    font-family: Inter, sans-serif;
+    background-color: #0A192F;
+    color: #E6F1FF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { display: block !important; min-height: 100vh; overflow-x: hidden; }
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* === HERO === */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background-image: url('./assets/gallery/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(10, 25, 47, 0.75);
+    z-index: 1;
+}
+.hero-content { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+
+/* АНИМАЦИЯ МЯЧА */
+.golf-ball {
+    width: 120px; height: 120px; object-fit: contain; margin-bottom: 20px;
+    animation: ballPopIn 1s ease-out forwards, ballSpin 6s linear infinite 1s;
+    opacity: 0;
+}
+@keyframes ballPopIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes ballSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+h1 { font-size: 3.5rem; color: #ff8c00; margin-bottom: 20px; font-family: serif; }
+.subtitle { font-size: 1.2rem; color: #E6F1FF; line-height: 1.5; max-width: 900px; }
+
+/* === ПРЕИМУЩЕСТВА === */
+.advantages { margin: 100px auto; }
+.advantages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 25px; }
+.advantage-card { 
+    background: rgba(255, 255, 255, 0.03); padding: 45px 25px; border-radius: 25px; 
+    text-align: center; border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.4s ease;
+    display: flex; flex-direction: column; align-items: center; min-height: 380px;
+}
+.advantage-icon { width: 120px; height: 120px; margin-bottom: 30px; object-fit: contain; filter: drop-shadow(0 0 15px rgba(255, 140, 0, 0.4)); }
+
+/* === СЛАЙДЕРЫ === */
+.section-title { color: #ff8c00; text-align: center; font-size: 2.5rem; margin: 60px 0 30px; }
+.slideshow-container {
+    width: 100%; max-width: 800px; margin: 0 auto 40px;
+    background: rgba(255, 255, 255, 0.03); border-radius: 20px;
+    overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.slide-media { width: 100%; height: 350px; background: #000; }
+.slide-media img, .slide-media video { width: 100%; height: 100%; object-fit: contain; }
+.dots { display: flex; justify-content: center; gap: 15px; padding: 20px 0; }
+.dot { width: 60px; height: 4px; background-color: rgba(255, 255, 255, 0.1); border-radius: 2px; position: relative; overflow: hidden; cursor: pointer; }
+.dot::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 0; background-color: #ff8c00; }
+.dot.active::before { animation: progressFill 5s linear forwards; }
+@keyframes progressFill { from { width: 0; } to { width: 100%; } }
+
+/* === ТРЕНЕРЫ === */
+.trainers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-bottom: 60px; }
+.trainer-card { background: rgba(255, 255, 255, 0.03); padding: 30px; border-radius: 20px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.1); }
+.trainer-photo { width: 140px; height: 140px; border-radius: 50%; border: 3px solid #ff8c00; margin-bottom: 15px; object-fit: cover; }
+
+/* === ФУТЕР (ПЛАВНАЯ АДАПТИВНОСТЬ) === */
+.footer { 
+    background: #071224; 
+    padding: 80px 0 40px; 
+    border-top: 1px solid rgba(255, 140, 0, 0.2); 
+}
+.footer-flex { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 50px; 
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.footer-info { flex: 1 1 350px; display: flex; flex-direction: column; }
+.footer-map-container { flex: 1 1 550px; min-width: 320px; }
+
+.footer-logo { width: 160px; height: auto; margin-bottom: 25px; display: block; }
+.contact-links { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
+.contact-item { color: #E6F1FF; text-decoration: none; font-size: 1.1rem; display: flex; align-items: center; gap: 10px; transition: color 0.3s ease; }
+.contact-item:hover { color: #ff8c00; }
+
+/* КАРТА */
+.yandex-map {
+    border-radius: 20px;
+    filter: invert(90%) hue-rotate(180deg) brightness(90%) contrast(110%);
+    transition: filter 0.5s ease-in-out;
+}
+.yandex-map:hover { filter: invert(0%) hue-rotate(0deg) brightness(100%) contrast(100%); }
+
+/* === КНОПКИ === */
+.trainer-btn { 
+    background: transparent; color: #ff8c00; border: 2px solid #ff8c00; padding: 10px 25px; 
+    border-radius: 25px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; text-transform: uppercase;
+}
+.trainer-btn:hover { background: #ff8c00; color: #0A192F; transform: translateY(-3px); }
+.cta-button { background: #ff8c00; color: #fff; padding: 15px 35px; border-radius: 50px; border: none; font-weight: bold; cursor: pointer; transition: 0.3s; }
+
+/* === МОДАЛКИ === */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); display: flex; justify-content: center; align-items: center; z-index: 9999; }
+.modal-content { background: #0d1e36; padding: 30px; border-radius: 20px; border: 1px solid #ff8c00; width: 95%; max-width: 800px; max-height: 90vh; position: relative; color: white; overflow-y: auto; display: flex; flex-direction: column; }
+.modal-media-container { width: 100%; margin-bottom: 20px; border-radius: 12px; overflow: hidden; background: #000; max-height: 55vh; display: flex; justify-content: center; align-items: center; }
+.modal-media-container img, .modal-media-container video { width: 100%; height: auto; max-height: 55vh; display: block; object-fit: contain; }
+.modal-input { display: block; width: 100%; margin: 15px 0; padding: 12px; border-radius: 8px; border: 1px solid #ff8c00; background: rgba(255,255,255,0.05); color: white; }
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 1024px) {
+    .advantages-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-flex { justify-content: center; text-align: center; }
+    .footer-info { align-items: center; margin-bottom: 20px; }
+    .contact-item { justify-content: center; }
+    .footer-logo { margin: 0 auto 25px; }
+}
+@media (max-width: 600px) {
+    .advantages-grid { grid-template-columns: 1fr; }
+    .yandex-map { height: 300px; }
+    h1 { font-size: 2.2rem; }
+}
