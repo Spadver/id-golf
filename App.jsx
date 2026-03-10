@@ -140,7 +140,7 @@ function App() {
                 </div>
             </footer>
 
-            {/* MODALS */}
+            {/*    MODALS   */}
             {isFormOpen && (
                 <div className="modal-overlay" onClick={() => setIsFormOpen(false)}>
                     <div className="modal-content modal-small" onClick={e => e.stopPropagation()}>
